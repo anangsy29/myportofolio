@@ -32,9 +32,9 @@ export default function About() {
           </ScrollReveal>
           <ScrollReveal direction="left" delay={150}>
             <p>
-              Saya magang di{' '}
+              Saya pernah magang di{' '}
               <span className="text-[#ea580c] dark:text-[#38bdf8] font-medium">Unit Transformasi Digital Polibatam</span>, dan melakukan migrasi sistem {"\"Sistem Informasi Pengelolaan Anggaran\""} dari C# ke{' '}
-              <span className="text-[#1c1917] dark:text-[#f8fafc] font-medium">PHP Laravel {'&'} MySQL</span>. Migrasi ini juga menjadi Tugas Akhir saya, dan sistemnya digunakan aktif oleh unit terkait selama sekitar 5 bulan.
+              <span className="text-[#1c1917] dark:text-[#f8fafc] font-medium">PHP Laravel</span>. Migrasi ini juga menjadi Tugas Akhir saya, dan sistemnya digunakan aktif oleh unit terkait.
             </p>
           </ScrollReveal>
           <ScrollReveal direction="left" delay={200}>

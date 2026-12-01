@@ -9,50 +9,66 @@ export default function ScrollReveal({
   delay = 0,
   duration = 700,
   distance = '30px',
-  threshold = 0.12,
+  threshold = 0.05,
   once = false,
 }) {
   const [isVisible, setIsVisible] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const elementRef = useRef(null);
-
-  // Mount guard: pre-check viewport to avoid flash for above-fold elements
-  useEffect(() => {
-    if (elementRef.current) {
-      const rect = elementRef.current.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        setIsVisible(true);
-      }
-    }
-    setMounted(true);
-  }, []);
+  const wrapperRef = useRef(null);
 
   useEffect(() => {
-    if (!mounted) return;
+    const el = wrapperRef.current;
+    if (!el) return;
+
     if (!('IntersectionObserver' in window)) {
       setIsVisible(true);
       return;
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          if (once && elementRef.current) observer.unobserve(elementRef.current);
-        } else if (!once) {
-          setIsVisible(false);
-        }
-      },
-      { threshold, rootMargin: '0px 0px -40px 0px' }
-    );
+    let enterObserver = null;
+    let exitObserver = null;
+    let rafId1 = 0;
+    let rafId2 = 0;
 
-    const el = elementRef.current;
-    if (el) observer.observe(el);
+    // Wait for initial paint at hidden state so page refresh / initial load animates smoothly
+    rafId1 = requestAnimationFrame(() => {
+      rafId2 = requestAnimationFrame(() => {
+        enterObserver = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) {
+              setIsVisible(true);
+              if (once && enterObserver) {
+                enterObserver.unobserve(el);
+                enterObserver.disconnect();
+              }
+            }
+          },
+          { threshold, rootMargin: '-15px 0px -30px 0px' }
+        );
+        enterObserver.observe(el);
+
+        // Separate exit observer with positive margin creates hysteresis buffer
+        // so borderline ("nanggung") scroll positions never cause tug-of-war jitter
+        if (!once) {
+          exitObserver = new IntersectionObserver(
+            ([entry]) => {
+              if (!entry.isIntersecting) {
+                setIsVisible(false);
+              }
+            },
+            { threshold: 0, rootMargin: '30px 0px 30px 0px' }
+          );
+          exitObserver.observe(el);
+        }
+      });
+    });
+
     return () => {
-      if (el) observer.unobserve(el);
-      observer.disconnect();
+      cancelAnimationFrame(rafId1);
+      cancelAnimationFrame(rafId2);
+      if (enterObserver) enterObserver.disconnect();
+      if (exitObserver) exitObserver.disconnect();
     };
-  }, [threshold, once, mounted]);
+  }, [threshold, once]);
 
   const getHiddenTransform = () => {
     switch (direction) {
@@ -66,29 +82,22 @@ export default function ScrollReveal({
     }
   };
 
-  // SSR / initial hydration: render without animation classes to prevent mismatch
-  if (!mounted) {
-    return (
-      <div ref={elementRef} className={className}>
+  return (
+    /* Stationary outer wrapper observed by IntersectionObserver — never transforms */
+    <div ref={wrapperRef} className={className}>
+      <div
+        style={{
+          transitionDuration: `${duration}ms`,
+          transitionDelay: isVisible ? `${delay}ms` : '0ms',
+          transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          transform: isVisible ? 'translate3d(0, 0, 0) scale(1)' : getHiddenTransform(),
+        }}
+        className={`h-full transition-[transform,opacity] will-change-[transform,opacity] ${
+          isVisible ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
         {children}
       </div>
-    );
-  }
-
-  return (
-    <div
-      ref={elementRef}
-      style={{
-        transitionDuration: `${duration}ms`,
-        transitionDelay: `${delay}ms`,
-        transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-        transform: isVisible ? 'translate3d(0, 0, 0) scale(1)' : getHiddenTransform(),
-      }}
-      className={`transition-all will-change-[transform,opacity] ${
-        isVisible ? 'opacity-100' : 'opacity-0'
-      } ${className}`}
-    >
-      {children}
     </div>
   );
 }

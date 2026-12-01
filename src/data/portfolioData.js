@@ -12,7 +12,7 @@ export const personalInfo = {
   bio: [
     "Web Developer pemula lulusan D3 Teknik Informatika Politeknik Negeri Batam (IPK 3.79 / 4.00, Lulus Agustus 2026).",
     "Terbiasa membangun aplikasi web dengan PHP Laravel dan MySQL, dengan tampilan yang responsif dan mudah digunakan.",
-    "Magang di Unit Transformasi Digital Polibatam (Sep 2025 – Feb 2026), melakukan migrasi sistem informasi pengelolaan anggaran dari C# ke Laravel. Sistemnya digunakan aktif oleh unit terkait selama ± 5 bulan.",
+    "Magang di Unit Transformasi Digital Polibatam (Sep 2025 – Feb 2026), melakukan migrasi sistem informasi pengelolaan anggaran dari C# ke Laravel. Sistemnya digunakan aktif oleh unit terkait.",
     "Pernah mengerjakan proyek Smart Gate berbasis RFID bersama tim, mencakup aplikasi web dan aplikasi mobile Flutter. Terus belajar dan terbuka untuk berkolaborasi."
   ],
   contacts: {
@@ -47,11 +47,11 @@ export const experienceData = [
     points: [
       {
         title: "Migrasi Arsitektur Sistem",
-        desc: "Memimpin refactoring dan migrasi codebase legacy C# ke PHP Laravel & MySQL untuk 'Budget Management Information System', menghasilkan sistem yang lebih modular dan maintainable."
+        desc: "Melakukan refactoring dan migrasi codebase legacy C# ke PHP Laravel untuk 'Budget Management Information System', menghasilkan sistem yang lebih modular dan maintainable."
       },
       {
         title: "Deployment & Production Usage",
-        desc: "Sistem berhasil di-deploy ke lingkungan produksi dan aktif digunakan untuk operasional tata kelola anggaran unit kampus selama ±5 bulan."
+        desc: "Sistem berhasil di-deploy ke lingkungan produksi dan aktif digunakan untuk operasional tata kelola anggaran unit kampus."
       },
       {
         title: "Redesain UI/UX & Optimasi Performa",
@@ -76,7 +76,7 @@ export const projects = [
     period: "Sep 2025 – Feb 2026",
     role: "Web Developer (Migrasi Sistem)",
     description:
-      "Sistem Informasi Manajemen Anggaran kampus. Berhasil mentransformasi sistem lama ke PHP Laravel dengan database MySQL yang lebih terstruktur serta UI yang modern. Sukses diterapkan dan aktif digunakan secara operasional oleh Unit Transformasi Digital selama ±5 bulan.",
+      "Sistem Informasi Manajemen Anggaran kampus. Berhasil mentransformasi sistem lama ke PHP Laravel dengan database MySQL yang lebih terstruktur serta UI yang modern. Sukses diterapkan dan aktif digunakan secara operasional oleh Unit Transformasi Digital.",
     tags: ["PHP Laravel", "MySQL", "C# Migration", "UI/UX Redesign", "System Analysis", "Software Testing"],
     github: "https://github.com/anangsy29",
     highlight: true,
@@ -87,7 +87,7 @@ export const projects = [
     category: "iot",
     badge: "IoT & Web Solution",
     period: "Sep 2024 – Jul 2025",
-    role: "IoT Engineer | Front-End & Back-End | Team Leader",
+    role: "IoT Engineer | Front-End | Team Leader",
     description:
       "Solusi otomasi gerbang pintar berbasis IoT dengan deteksi RFID kendaraan, didukung backend Laravel dan aplikasi mobile Flutter + Firebase. Dilengkapi dashboard web interaktif bagi petugas untuk memantau lalu lintas kendaraan secara real-time.",
     tags: ["ESP8266", "RFID RC522", "Laravel", "Flutter", "Firebase", "C++", "Team Leader"],

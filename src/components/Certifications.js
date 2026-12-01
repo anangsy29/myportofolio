@@ -217,7 +217,7 @@ export default function Certifications({ onSelectCert }) {
                     }}
                     className="w-full py-1.5 px-3 rounded-lg bg-[#ea580c] text-white dark:bg-[#f8fafc] dark:text-[#070b14] font-semibold flex items-center justify-center gap-1.5 hover:bg-[#c2410c] dark:hover:bg-white transition-colors cursor-pointer shadow-sm"
                   >
-                    <span>Buka Detail Lightbox</span>
+                    <span>Klik untuk buka detail</span>
                     <span>↗</span>
                   </button>
                 ) : (
